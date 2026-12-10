@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang & Checkout | StepZone Footwear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Semantic Header & Navigasi -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">Step<span>Zone</span></a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu" class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog Sepatu</a>
+        <a href="checkout.html" class="active">
+          Keranjang & Checkout <span id="cartBadge" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Header Halaman -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Keranjang Belanja & Pemesanan</h1>
+        <p>Periksa kembali model dan ukuran sepatu pilihanmu sebelum menyelesaikan transaksi.</p>
+      </div>
+    </section>
+
+    <!-- Konten Keranjang & Form Checkout -->
+    <section class="section">
+      <div class="container checkout-layout">
+        <!-- Bagian Kiri: Daftar Keranjang & Ringkasan Biaya -->
+        <section class="card-panel">
+          <div class="panel-head">
+            <h2>Daftar Keranjang Belanja</h2>
+            <button type="button" id="btnEmptyCart" class="btn-text-danger">Kosongkan Keranjang</button>
+          </div>
+
+          <div id="cartContainer"></div>
+
+          <!-- Input Kode Promo -->
+          <div class="promo-box">
+            <label for="promoInput">Punya Kode Voucher? (Coba: <strong>STEP10</strong>)</label>
+            <div class="promo-input-row">
+              <input type="text" id="promoInput" placeholder="Masukkan kode voucher...">
+              <button type="button" id="btnApplyPromo" class="btn btn-dark btn-sm">Gunakan</button>
+            </div>
+            <small id="promoMessage" class="promo-msg"></small>
+          </div>
+
+          <!-- Ringkasan Pembayaran -->
+          <div id="cartSummary" class="summary-box"></div>
+        </section>
+
+        <!-- Bagian Kanan: Form Pemesanan dengan Validasi -->
+        <aside class="card-panel">
+          <h2>Data Pengiriman & Pembayaran</h2>
+          <p class="form-subtitle">Lengkapi semua data bertanda (*) dengan benar.</p>
+
+          <form id="checkoutForm" novalidate>
+            <div class="form-group">
+              <label for="namaPembeli">Nama Lengkap Penerima *</label>
+              <input type="text" id="namaPembeli" placeholder="Contoh: Danang Dwi Prasetio">
+              <span class="error-msg" id="errNama"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="noHp">Nomor WhatsApp / HP *</label>
+                <input type="tel" id="noHp" placeholder="081234567890">
+                <span class="error-msg" id="errHp"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="emailPembeli">Alamat Email *</label>
+                <input type="email" id="emailPembeli" placeholder="nama@email.com">
+                <span class="error-msg" id="errEmail"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="kotaTujuan">Kota / Kabupaten Tujuan *</label>
+              <input type="text" id="kotaTujuan" placeholder="Contoh: Serang, Banten">
+              <span class="error-msg" id="errKota"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="alamatLengkap">Alamat Lengkap Pengiriman *</label>
+              <textarea id="alamatLengkap" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan..."></textarea>
+              <span class="error-msg" id="errAlamat"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="kurirPengiriman">Layanan Kurir *</label>
+                <select id="kurirPengiriman">
+                  <option value="">-- Pilih Kurir --</option>
+                  <option value="Reguler">Reguler (2-3 Hari) - Rp 15.000</option>
+                  <option value="Express">Express (1 Hari) - Rp 30.000</option>
+                  <option value="SameDay">Same Day - Rp 45.000</option>
+                </select>
+                <span class="error-msg" id="errKurir"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="metodePembayaran">Metode Pembayaran *</label>
+                <select id="metodePembayaran">
+                  <option value="">-- Pilih Pembayaran --</option>
+                  <option value="Transfer Bank (BCA / Mandiri)">Transfer Bank (BCA / Mandiri)</option>
+                  <option value="QRIS / E-Wallet (DANA / GoPay)">QRIS / E-Wallet (DANA / GoPay)</option>
+                  <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                </select>
+                <span class="error-msg" id="errBayar"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="catatanPesanan">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="catatanPesanan" placeholder="Contoh: Tolong bungkus bubble wrap tebal">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Konfirmasi & Buat Pesanan
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Riwayat Transaksi (Tersimpan di LocalStorage) -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Riwayat Transaksi Pemesanan</h2>
+            <p>Daftar transaksi yang berhasil diproses tersimpan otomatis di browser (LocalStorage).</p>
+          </div>
+          <button type="button" id="btnClearHistory" class="btn btn-outline btn-sm">Hapus Riwayat</button>
+        </div>
+        <div id="orderHistoryContainer" class="history-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Struk / Invoice Pesanan (Dikelola dengan jQuery) -->
+  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" id="closeReceiptModal" class="modal-close" aria-label="Tutup">&times;</button>
+      <div id="receiptBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi (Dikelola dengan jQuery) -->
+  <div id="toastNotif" class="toast"></div>
+
+  <!-- Semantic Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Step<span>Zone</span> Footwear</h3>
+        <p>Aplikasi Toko Sepatu Online untuk manajemen katalog, pemilihan ukuran & model, keranjang belanja, dan pemesanan.</p>
+      </div>
+      <div>
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog Sepatu</a></li>
+          <li><a href="checkout.html">Keranjang & Checkout</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Identitas Mahasiswa (UAS)</h4>
+        <p>Nama: <strong>Danang Dwi Prasetio</strong></p>
+        <p>NIM: <strong>241091700111</strong> | Kelas: <strong>05SISM001</strong></p>
+        <p>No. Absen: <strong>8</strong> (Studi Kasus: Toko Sepatu)</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 StepZone Footwear — UAS Pemrograman Web 1 Universitas Pamulang.</p>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN & Script Utama -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

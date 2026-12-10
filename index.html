@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StepZone Footwear | Toko Sepatu Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Semantic Header & Navigasi -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">Step<span>Zone</span></a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu" class="nav-links">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="katalog.html">Katalog Sepatu</a>
+        <a href="checkout.html">
+          Keranjang & Checkout <span id="cartBadge" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">Koleksi Terbaru 2026</span>
+          <h1>Langkah Nyaman, Gaya Maksimal Setiap Hari.</h1>
+          <p>
+            Temukan koleksi sepatu Sneakers, Running, Formal, hingga Casual berkualitas tinggi. 
+            Pilih ukuran yang pas, kelola keranjang secara praktis, dan pesan langsung dari rumah.
+          </p>
+          <div class="hero-actions">
+            <a href="katalog.html" class="btn btn-primary">Jelajahi Katalog</a>
+            <a href="#panduan" class="btn btn-outline">Panduan Ukuran</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>8+ Model</strong>
+              <span>Pilihan Kurasi</span>
+            </div>
+            <div>
+              <strong>Size 38–44</strong>
+              <span>Stok Real-Time</span>
+            </div>
+            <div>
+              <strong>Kode: STEP10</strong>
+              <span>Diskon 10% Checkout</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="promo-highlight">
+            <span class="promo-badge">PROMO SPESIAL</span>
+            <h3>Gratis Cek Ukuran & Garansi Tukar Size</h3>
+            <p>Gunakan kode voucher <strong>STEP10</strong> di halaman checkout untuk potongan harga langsung sebesar 10%.</p>
+            <a href="katalog.html" class="btn btn-dark btn-sm">Belanja Sekarang &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Keunggulan Layanan -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <article class="feature-item">
+          <h3>100% Original & Bergaransi</h3>
+          <p>Material pilihan dengan jahitan presisi dan sol anti-slip untuk kenyamanan maksimal.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Pilih Ukuran Secara Akurat</h3>
+          <p>Tersedia pilihan size lengkap dari 38 hingga 44 dengan pengecekan stok otomatis.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Checkout Cepat & Fleksibel</h3>
+          <p>Mendukung berbagai opsi kurir pengiriman dan metode pembayaran termasuk QRIS & COD.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Produk Unggulan (Di-render Dinamis oleh JavaScript) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Koleksi Sepatu Unggulan</h2>
+            <p>Pilih ukuran terlebih dahulu sebelum menambahkan sepatu ke keranjang belanja.</p>
+          </div>
+          <a href="katalog.html" class="btn btn-outline btn-sm">Lihat Semua Katalog &rarr;</a>
+        </div>
+        <div id="featuredProducts" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Panduan Ukuran & FAQ (Fitur Interaktif jQuery Accordion) -->
+    <section id="panduan" class="section bg-light">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Panduan Ukuran & Pertanyaan Umum</h2>
+            <p>Klik pada setiap bagian di bawah untuk melihat detail informasi.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <article class="accordion-item">
+            <button class="accordion-header" type="button">
+              <span>1. Tabel Konversi Ukuran Sepatu (EU 38 – 44)</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="table-responsive">
+                <table class="size-table">
+                  <thead>
+                    <tr>
+                      <th>Ukuran (EU)</th>
+                      <th>38</th>
+                      <th>39</th>
+                      <th>40</th>
+                      <th>41</th>
+                      <th>42</th>
+                      <th>43</th>
+                      <th>44</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Panjang Kaki (cm)</strong></td>
+                      <td>24.0 cm</td>
+                      <td>24.5 cm</td>
+                      <td>25.5 cm</td>
+                      <td>26.0 cm</td>
+                      <td>27.0 cm</td>
+                      <td>27.5 cm</td>
+                      <td>28.5 cm</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-header" type="button">
+              <span>2. Bagaimana Cara Melakukan Pemesanan?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Buka halaman <strong>Katalog Sepatu</strong>, pilih model dan ukuran yang diinginkan, lalu klik <strong>Tambah ke Keranjang</strong>. Setelah itu, masuk ke halaman <strong>Keranjang & Checkout</strong> untuk mengisi alamat pengiriman dan mengonfirmasi pesanan.</p>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-header" type="button">
+              <span>3. Apakah Bisa Tukar Ukuran Jika Tidak Pas?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Ya, penukaran ukuran dapat diajukan maksimal 3 hari setelah barang diterima dengan syarat kondisi sepatu masih bersih, label terpasang, dan kotak sepatu lengkap.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Produk (Dikelola dengan jQuery) -->
+  <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" id="closeModal" class="modal-close" aria-label="Tutup">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi (Dikelola dengan jQuery) -->
+  <div id="toastNotif" class="toast"></div>
+
+  <!-- Semantic Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Step<span>Zone</span> Footwear</h3>
+        <p>Aplikasi Toko Sepatu Online untuk manajemen katalog, pemilihan ukuran & model, keranjang belanja, dan pemesanan.</p>
+      </div>
+      <div>
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog Sepatu</a></li>
+          <li><a href="checkout.html">Keranjang & Checkout</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Identitas Mahasiswa (UAS)</h4>
+        <p>Nama: <strong>Danang Dwi Prasetio</strong></p>
+        <p>NIM: <strong>241091700111</strong> | Kelas: <strong>05SISM001</strong></p>
+        <p>No. Absen: <strong>8</strong> (Studi Kasus: Toko Sepatu)</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 StepZone Footwear — UAS Pemrograman Web 1 Universitas Pamulang.</p>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN & Script Utama -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
